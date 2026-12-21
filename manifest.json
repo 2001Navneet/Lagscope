@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "LagScope",
+  "version": "0.1.0",
+  "description": "Find out why a website is slow or inaccessible, and how to fix it.",
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"]
+    }
+  ]
+}
