@@ -18,3 +18,44 @@ button {
 #result {
   margin-top: 12px;
 }
+.summary {
+  font-weight: 600;
+}
+
+.issue {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.issue h2 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.issue p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: #fff;
+}
+
+.badge.high {
+  background: #d93025;
+}
+
+.badge.medium {
+  background: #f29900;
+}
+
+.badge.low {
+  background: #1a73e8;
+}
