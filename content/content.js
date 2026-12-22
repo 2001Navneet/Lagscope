@@ -18,8 +18,36 @@ function checkMissingAlt() {
   return issues;
 }
 
+function checkMissingLabels() {
+  const fields = document.querySelectorAll("input, select, textarea");
+  const skippedTypes = ["hidden", "submit", "button", "reset", "image"];
+  const issues = [];
+
+  fields.forEach((field) => {
+    if (skippedTypes.includes(field.type)) return;
+
+    const hasLabel = field.labels && field.labels.length > 0;
+    const hasAria =
+      field.hasAttribute("aria-label") || field.hasAttribute("aria-labelledby");
+
+    if (!hasLabel && !hasAria) {
+      issues.push({
+        type: "missing-label",
+        severity: "high",
+        title: "Form field has no label",
+        why: "Screen reader users hear only 'edit text' with no clue what to type. Clicking a label also focuses the field, so labels help everyone.",
+        fix: 'Connect a label to the field, like <label for="email">Email</label> <input id="email" type="email">. If a visible label is not possible, add aria-label="Email".',
+        element: `<${field.tagName.toLowerCase()} type="${field.type}" name="${field.name}">`,
+      });
+    }
+  });
+
+  return issues;
+}
+
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === "ANALYZE") {
-    sendResponse({ issues: checkMissingAlt() });
+    const issues = [...checkMissingAlt(), ...checkMissingLabels()];
+    sendResponse({ issues });
   }
 });
