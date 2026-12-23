@@ -47,7 +47,7 @@ function checkMissingLabels() {
 function checkHeadingOrder() {
   const headings = document.querySelectorAll("h1, h2, h3, h4, h5, h6");
   const issues = [];
-  const previousLevel = null;
+  let previousLevel = null;
   headings.forEach((heading) => {
     const level = Number(heading.tagName[1]);
     if (previousLevel !== null && level - previousLevel > 1) {
