@@ -44,10 +44,34 @@ function checkMissingLabels() {
 
   return issues;
 }
+function checkHeadingOrder() {
+  const headings = document.querySelectorAll("h1, h2, h3, h4, h5, h6");
+  const issues = [];
+  const previousLevel = null;
+  headings.forEach((heading) => {
+    const level = Number(heading.tagName[1]);
+    if (previousLevel !== null && level - previousLevel > 1) {
+      issues.push({
+        type: "heading-order",
+        severity: "medium",
+        title: `Heading level skipped (h${previousLevel} to h${level})`,
+        why: "Screen reader users navigate by headings like a table of contents. Skipped levels make the page structure confusing and can look like missing content.",
+        fix: `Use h${previousLevel + 1} here instead of h${level}, and style it with CSS if you want a different size.`,
+        element: heading.textContent.trim().slice(0, 50),
+      });
+    }
+    previousLevel = level;
+  });
+  return issues;
+}
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === "ANALYZE") {
-    const issues = [...checkMissingAlt(), ...checkMissingLabels()];
+    const issues = [
+      ...checkMissingAlt(),
+      ...checkMissingLabels(),
+      ...checkHeadingOrder(),
+    ];
     sendResponse({ issues });
   }
 });
